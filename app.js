@@ -27,6 +27,8 @@
     f.title = 'داشبورد مبيعات';
     f.allow = 'clipboard-write; fullscreen';
     f.src = 'https://script.google.com/macros/s/' + id + '/exec?app=1';
+    $('app').className = 'wait';
+    f.addEventListener('load', function () { $('app').className = ''; });
     $('app').appendChild(f);
   }
   function askInstall() {

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1E">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="داشبورد مبيعات">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>داشبورد مبيعات</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Cairo","SF Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:#0A0F1E;color:#F1F5F9;line-height:1.7}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);background:#0A0F1E}
+#app iframe{width:100%;height:100%;border:0;display:block;background:#0A0F1E}
+#setup{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.card{width:100%;max-width:400px;background:#121B30;border:1px solid rgba(148,163,184,.16);border-radius:22px;padding:28px 22px;text-align:center}
+.card img{width:88px;height:88px;border-radius:22px;display:block;margin:0 auto 14px}
+h1{font-size:1.4rem;font-weight:800}
+.lead{color:#A9BAD2;font-size:.95rem;margin:4px 0 20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;width:100%;min-height:54px;padding:10px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid #2DD4BF;outline-offset:2px}
+.pri{background:#F5B84C;color:#0A0F1E;font-weight:800;font-size:1.1rem}
+.pri:active{background:#E3A537}.pri:disabled{opacity:.6;cursor:default}
+.sec{background:transparent;color:#CBD5E1;margin-top:8px;min-height:46px;text-decoration:underline;text-underline-offset:4px}
+.steps{text-align:right;background:#0F172A;border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:.98rem}
+.steps b{display:block;margin-bottom:4px}
+.steps ol{padding-inline-start:22px}.steps li{margin:5px 0}
+.ok{color:#34D399;font-weight:800;margin-top:14px}
+input{font:inherit;width:100%;min-height:50px;border-radius:12px;border:1px solid rgba(148,163,184,.35);background:#0F172A;color:#F1F5F9;padding:8px 12px;margin-bottom:10px;direction:ltr;text-align:left}
+.err{color:#FCA58A;font-size:.92rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app" hidden></div>
+<main id="setup" hidden>
+  <div class="card">
+    <img src="icon-192.png" alt="" width="88" height="88">
+    <h1>داشبورد مبيعات</h1>
+
+    <section id="installBox" hidden>
+      <p class="lead">ثبّته على جهازك ويفتح كتطبيق.</p>
+      <button class="pri" id="install" type="button">تثبيت التطبيق</button>
+      <p class="ok" id="done" role="status" hidden>تم التثبيت. افتحه من الشاشة الرئيسية.</p>
+      <div class="steps" id="ios" hidden>
+        <b>على الآيفون</b>
+        <ol>
+          <li>اضغط زر المشاركة، ولو ما ظهر اضغط ⋯ ثم «مشاركة».</li>
+          <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+          <li>اضغط «إضافة».</li>
+        </ol>
+      </div>
+      <div class="steps" id="manual" hidden>
+        <b>المتصفح ما فتح نافذة التثبيت</b>
+        <ol>
+          <li>افتح الصفحة في Chrome.</li>
+          <li>من القائمة ⋮ اختر «إضافة إلى الشاشة الرئيسية».</li>
+          <li>اضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <button class="sec" id="open" type="button">فتح بدون تثبيت</button>
+    </section>
+
+    <section id="linkBox" hidden>
+      <p class="lead">الصق رابط الداشبورد مرة واحدة.</p>
+      <input id="link" type="url" inputmode="url" autocomplete="off" aria-label="رابط الداشبورد" placeholder="https://script.google.com/…">
+      <button class="pri" id="save" type="button">حفظ وفتح</button>
+      <p class="err" id="bad" role="alert" hidden>الرابط غير صحيح. انسخه كامل من الداشبورد.</p>
+    </section>
+  </div>
+</main>
+<noscript>فعّل JavaScript لفتح الداشبورد.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
